@@ -24,14 +24,6 @@ resource "aws_security_group" "web" {
   #checkov:skip=CKV2_AWS_5:Demo code has no instance to attach to
   name        = "demo-web-sg"
   description = "Demo group with no inbound access; use SSM Session Manager"
-
-  ingress {
-    description = "SSH"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
 }
 
 resource "aws_ebs_volume" "data" {
