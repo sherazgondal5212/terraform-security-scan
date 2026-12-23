@@ -1,0 +1,25 @@
+provider "aws" {
+  region = "us-east-1"
+}
+
+resource "aws_security_group" "web" {
+  name = "demo-web-sg"
+
+  ingress {
+    description = "SSH"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
+resource "aws_ebs_volume" "data" {
+  availability_zone = "us-east-1a"
+  size              = 8
+  encrypted         = false
+}
+
+resource "aws_s3_bucket" "logs" {
+  bucket_prefix = "demo-logs-"
+}
